@@ -1,0 +1,10 @@
+Component             Sensor Pin       Wire Color (Typical)   ESP8266 Pin         NodeMCU / D1 Mini
+-----------------------------------------------------------------------------------------------------
+SCD41 (I2C)           VDD (or VCC)     Red                    3.3V                3V3
+SCD41 (I2C)           GND              Black                  GND                 G / GND
+SCD41 (I2C)           SCL              Yellow / White         GPIO5               D1
+SCD41 (I2C)           SDA              Green / Blue           GPIO4               D2
+DC01 PM2.5 (UART)     VCC              Red                    5V (or VIN / VU)    5V / VIN
+DC01 PM2.5 (UART)     GND              Black                  GND                 G / GND
+DC01 PM2.5 (UART)     TX               Yellow / Green         GPIO14              D5
+DC01 PM2.5 (UART)     RX               Blue / White           Leave unconnected   -
