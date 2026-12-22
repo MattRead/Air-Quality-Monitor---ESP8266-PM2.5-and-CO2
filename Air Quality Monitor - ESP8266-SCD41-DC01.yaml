@@ -3,17 +3,17 @@ esphome:
   friendly_name: Air Quality Monitor
 
 esp8266:
-  board: d1_mini # Change to 'nodemcuv2' if using a NodeMCU
+  board: nodemcuv2 # Change to 'nodemcuv2' if using a NodeMCU
 
 logger:
 
 api:
   encryption:
-    key: !secret api_encryption_key
+    key: !secret api_key
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+#    password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid
@@ -39,16 +39,18 @@ interval:
   - interval: 1s
     then:
       - lambda: |-
+          uint8_t header = 0;
           while (id(dc01_uart).available() >= 4) {
-            uint8_t header = id(dc01_uart).read();
-            if (header == 0xA5) {
-              uint8_t data_h = id(dc01_uart).read();
-              uint8_t data_l = id(dc01_uart).read();
-              uint8_t checksum = id(dc01_uart).read();
-              uint8_t calc_sum = (header + data_h + data_l) & 0xFF;
-              if (calc_sum == checksum) {
-                uint16_t pm25 = (data_h * 128) + data_l;
-                id(dc01_pm25).publish_state(pm25);
+            if (id(dc01_uart).read_byte(&header) && header == 0xA5) {
+              uint8_t data_h = 0, data_l = 0, checksum = 0;
+              if (id(dc01_uart).read_byte(&data_h) &&
+                  id(dc01_uart).read_byte(&data_l) &&
+                  id(dc01_uart).read_byte(&checksum)) {
+                uint8_t calc_sum = (header + data_h + data_l) & 0xFF;
+                if (calc_sum == checksum) {
+                  uint16_t pm25 = (data_h * 128) + data_l;
+                  id(dc01_pm25).publish_state(pm25);
+                }
               }
             }
           }
