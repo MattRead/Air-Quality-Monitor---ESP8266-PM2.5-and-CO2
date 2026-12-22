@@ -166,3 +166,21 @@ text_sensor:
 ## License
 
 MIT
+
+## 3D Printed Enclosure
+
+An optional parametric OpenSCAD enclosure (`air_quality_case.scad`) is included to house the ESP8266, SCD41, and DC01 PM2.5 sensor with proper airflow and thermal separation.
+
+### Design Highlights
+* **Thermal & Airflow Separation:** The **SCD41** sits in the lower, cool compartment with side ventilation slots to stay insulated from heat rising off the ESP8266.
+* **Vertical Convection Channel:** The **DC01 PM2.5** mounts vertically in its own side bay with aligned bottom intake and top exhaust slots so warm air rises naturally through its sensing chamber.
+* **Snap-Fit Lid & USB Cutout:** Features a friction-fit back lid and a side cutout aligned to the ESP8266 USB port.
+
+### Printing & Assembly Tips
+* **How to Export:** Open `air_quality_case.scad` in [OpenSCAD](https://openscad.org/), press **F6** to render, and export to `.stl` for slicing. *(Set `part = "body"` or `part = "lid"` if you want to print them separately.)*
+* **Filament:** **PETG** or **ABS** is recommended to handle continuous warmth from the ESP8266; **PLA** works fine at normal room temperatures.
+* **Settings:** `0.2 mm` layer height, `15–20%` gyroid infill, **no supports needed** (print flat on the front face).
+* **Component Placement:**
+  * **SCD41:** Bottom-left compartment (double-sided foam tape or a small dab of hot glue).
+  * **ESP8266:** Top-left compartment with the USB port facing the left cutout.
+  * **DC01 PM2.5:** Standing vertically in the right-hand bay with vents aligned directly to the bottom intake and top exhaust slots.
